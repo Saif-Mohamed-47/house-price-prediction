@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
-from backend.app.schemas.prediction import PredictionRequest, PredictionResponse
-from backend.app.services.inference import model_service
-from backend.app.utils.logging_config import logger
+from app.schemas.prediction import PredictionRequest, PredictionResponse
+from app.services.inference import model_service
+from app.utils.logging_config import logger
 
 router = APIRouter()
 

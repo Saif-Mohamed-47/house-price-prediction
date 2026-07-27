@@ -2,8 +2,8 @@ import os
 import joblib
 import numpy as np
 import pandas as pd
-from backend.app.services.preprocessing import preprocess_input
-from backend.app.schemas.prediction import PredictionRequest
+from app.services.preprocessing import preprocess_input
+from app.schemas.prediction import PredictionRequest
 
 class ModelService:
     def __init__(self):

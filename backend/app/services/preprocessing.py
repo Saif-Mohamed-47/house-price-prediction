@@ -1,7 +1,7 @@
 import json
 import os
 import pandas as pd
-from backend.app.schemas.prediction import PredictionRequest
+from app.schemas.prediction import PredictionRequest
 
 # Load allowed locations
 LOCATIONS_PATH = os.path.join(os.path.dirname(__file__), "../../models/locations.json")

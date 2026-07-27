@@ -2,10 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
-from backend.app.core.config import settings
-from backend.app.api.routes import prediction
-from backend.app.services.inference import model_service
-from backend.app.utils.logging_config import setup_logging, logger
+from app.core.config import settings
+from app.api.routes import prediction
+from app.services.inference import model_service
+from app.utils.logging_config import setup_logging, logger
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
