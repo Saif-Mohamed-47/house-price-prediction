@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.log
+
+# Node & Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# Raw dataset (keep model artifacts .pkl)
+house_prices.csv
