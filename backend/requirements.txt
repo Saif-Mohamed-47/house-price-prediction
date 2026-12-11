@@ -1,3 +1,4 @@
+# Python 3.12+ required: scikit-learn 1.9 needs Python >= 3.11 and numpy 2.5 needs Python >= 3.12.
 fastapi==0.139.0
 uvicorn==0.51.0
 pydantic==2.13.4
@@ -5,7 +6,7 @@ pydantic-settings==2.14.2
 scikit-learn==1.9.0
 pandas==3.0.5
 numpy==2.5.1
-joblib==1.5.3
+joblib==1.6.0
 python-dotenv==1.2.2
 pytest==9.1.1
 httpx==0.28.1

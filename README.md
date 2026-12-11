@@ -8,7 +8,7 @@ This project is a complete, production-ready end-to-end Machine Learning web app
 - [`examples/screenshots/`](examples/screenshots): the form and the valuation it returned, captured from the app running locally (₹54.03 Lac for a 1050 sqft semi-furnished resale flat in Ahmedabad).
 - [`examples/api-responses.json`](examples/api-responses.json): three real `POST /api/v1/predict` calls with their exact bodies and responses.
 
-*The run needed two fixes first, both recorded in [`examples/README.md`](examples/README.md): `backend/requirements.txt` pins scikit-learn 1.9.0 which is not published yet, and the frontend had no Tailwind pipeline wired up, so it rendered unstyled.*
+*The frontend originally had no Tailwind pipeline wired up, so it rendered unstyled; the fix is recorded in [`examples/README.md`](examples/README.md).*
 
 ---
 
@@ -25,7 +25,7 @@ graph TD
 ---
 
 ## 🛠️ Tech Stack
-- **Machine Learning:** Python, Scikit-Learn (v1.9.0), Pandas, NumPy, Joblib, Random Forest Regressor
+- **Machine Learning:** Python 3.12+, Scikit-Learn (v1.9.0), Pandas, NumPy, Joblib, Random Forest Regressor
 - **Backend:** FastAPI, Pydantic, Uvicorn, Pytest, Python-Dotenv
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, Lucide Icons, Axios
 
@@ -90,9 +90,10 @@ House_price/
 ## ⚙️ Setup & Installation Instructions
 
 ### 1. Backend Setup
+**Requires Python 3.12 or newer** (`scikit-learn` 1.9 needs 3.11+, `numpy` 2.5 needs 3.12+; on Python 3.10/3.11 `pip install -r requirements.txt` fails with "No matching distribution found").
 ```bash
 cd backend
-python -m venv .venv
+python3.12 -m venv .venv
 # Activate virtual environment
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Mac/Linux: source .venv/bin/activate
@@ -201,7 +202,8 @@ The **Random Forest Regressor** significantly outperforms the Linear Regression 
 ## ⚠️ Known Issues & Technical Notes
 1. **Import Path Resolution:** Backend internal modules use `from app...` instead of `from backend.app...`. This ensures seamless execution when starting Uvicorn from inside the `backend/` directory (`uvicorn app.main:app --reload`).
 2. **TypeScript `verbatimModuleSyntax`:** All frontend type imports across API clients and components explicitly use `import type { ... }` to comply with strict TypeScript Vite settings.
-3. **Model Artifact Size:** `models/house_price.pkl` is ~29.8 MB (under the 50MB git tracking threshold) and is checked into version control so the backend functions out-of-the-box upon cloning.
+3. **Python Version:** the pinned backend stack needs Python 3.12+; the `Dockerfile` uses `python:3.12-slim`.
+4. **Model Artifact Size:** `models/house_price.pkl` is ~29.8 MB (under the 50MB git tracking threshold) and is checked into version control so the backend functions out-of-the-box upon cloning.
 
 ---
 

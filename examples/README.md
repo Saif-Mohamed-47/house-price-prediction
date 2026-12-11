@@ -24,12 +24,11 @@ VITE_API_BASE_URL=http://127.0.0.1:8000 npm run dev
 
 ## Two things you should know before running it
 
-1. **`backend/requirements.txt` pins versions that do not exist.** It asks for `scikit-learn==1.9.0`,
-   `pandas==3.0.5` and `numpy==2.5.1`; the newest scikit-learn published is 1.7.2, so `pip install -r` fails
-   outright. The screenshots and API responses above were produced with the newest available versions
-   (scikit-learn 1.7.2, pandas 2.3.3, numpy 2.2.6). The pickled pipeline was written by scikit-learn 1.9.0, so
-   loading it prints `InconsistentVersionWarning` and the numbers should be treated as approximate until the model
-   is re-exported with the pinned version. That pin is the one thing that needs fixing in this repo.
+1. **`backend/requirements.txt` pins Python 3.12+ versions.** `scikit-learn==1.9.0`, `pandas==3.0.5` and
+   `numpy==2.5.1` are published, but they require Python 3.11+ (numpy 2.5 requires 3.12+), so on Python 3.10 or 3.11
+   `pip install -r` stops with "No matching distribution found". The pins are kept as they are, and the backend now
+   targets Python 3.12+ (the `Dockerfile` uses `python:3.12-slim`). On Python 3.12 the install is clean and the
+   pickled pipeline loads with no `InconsistentVersionWarning`, because the pickle was written by scikit-learn 1.9.0.
 2. **The frontend had no styling pipeline.** Every component is written with Tailwind classes, but `package.json`
    had no `tailwindcss`, `vite.config.ts` had no Tailwind plugin and `index.css` never imported it, so the app
    rendered as unstyled HTML. These examples were captured after adding `tailwindcss` + `@tailwindcss/vite` and
