@@ -1,0 +1,13 @@
+POST /api/v1/predict against the API running locally with backend/models/house_price.pkl
+
+$ curl -sS -X POST http://127.0.0.1:8010/api/v1/predict -H 'Content-Type: application/json' \
+    -d '{"location": "thane", "carpet_area_sqft": 1050, "floor_num": 4, "bathroom": 2, "balcony": 1, "furnishing": "Semi-Furnished", "transaction": "Resale", "ownership": "Freehold", "facing": "East"}'
+{"predicted_price":11745838.57,"formatted_price":"₹ 1.17 Cr"}
+
+$ curl -sS -X POST http://127.0.0.1:8010/api/v1/predict -H 'Content-Type: application/json' \
+    -d '{"location": "andheri west", "carpet_area_sqft": 640, "floor_num": 11, "bathroom": 2, "balcony": 2, "furnishing": "Furnished", "transaction": "New Property", "ownership": "Freehold", "facing": "North"}'
+{"predicted_price":4293922.04,"formatted_price":"₹ 42.94 Lac"}
+
+$ curl -sS -X POST http://127.0.0.1:8010/api/v1/predict -H 'Content-Type: application/json' \
+    -d '{"location": "ahmedabad", "carpet_area_sqft": 1050, "floor_num": 4, "bathroom": 2, "balcony": 1, "furnishing": "Semi-Furnished", "transaction": "Resale", "ownership": "Freehold", "facing": "East"}'
+{"predicted_price":5402773.12,"formatted_price":"₹ 54.03 Lac"}

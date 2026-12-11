@@ -3,6 +3,13 @@
 ## 📝 Project Overview
 This project is a complete, production-ready end-to-end Machine Learning web application designed to predict residential property prices across India. The predictive engine is trained on the Kaggle **"House Price" Dataset** by Juhi Bhojani, comprising approximately 187,000 real estate listings. The system features a robust data cleaning and feature engineering pipeline, a high-performance Random Forest regression model (`R² ~0.92`), a FastAPI backend service with lifespan model loading, and a modern React + TypeScript + Vite frontend styled with Tailwind CSS.
 
+## 👀 See it working
+
+- [`examples/screenshots/`](examples/screenshots): the form and the valuation it returned, captured from the app running locally (₹54.03 Lac for a 1050 sqft semi-furnished resale flat in Ahmedabad).
+- [`examples/api-responses.json`](examples/api-responses.json): three real `POST /api/v1/predict` calls with their exact bodies and responses.
+
+*The run needed two fixes first, both recorded in [`examples/README.md`](examples/README.md): `backend/requirements.txt` pins scikit-learn 1.9.0 which is not published yet, and the frontend had no Tailwind pipeline wired up, so it rendered unstyled.*
+
 ---
 
 ## 🏗️ Architecture Diagram
